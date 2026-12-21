@@ -11,6 +11,7 @@ public protocol LocationProviding: Sendable {
     ///
     /// With Location Services off no answer ever comes, so the wait gives up after `timeout` and returns the status
     /// as it stands.
+    @discardableResult
     func requestWhenInUse(timeout: Duration) async -> LocationAuthorization
 
     /// One fix: returns as soon as a recent fix is within `desiredAccuracy` metres, or at `timeout` with the best fix
@@ -27,6 +28,7 @@ public protocol LocationProviding: Sendable {
 
 extension LocationProviding {
     /// Asks for When-In-Use permission, waiting up to a minute for the answer.
+    @discardableResult
     public func requestWhenInUse() async -> LocationAuthorization {
         await requestWhenInUse(timeout: .seconds(60))
     }

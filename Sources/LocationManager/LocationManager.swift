@@ -32,12 +32,14 @@ public final class LocationManager: LocationProviding {
         authorizationStatus
     }
 
+    @discardableResult
     public func requestWhenInUse(timeout: Duration) async -> LocationAuthorization {
         await requestAuthorization(timeout: timeout, always: false)
     }
 
     /// Asks for Always permission, from never asked or from When-In-Use, and returns the answer. Geofencing on iOS
     /// needs it. When the person keeps When-In-Use the system may not answer at all, so the wait ends at `timeout`.
+    @discardableResult
     public func requestAlways(timeout: Duration = .seconds(60)) async -> LocationAuthorization {
         await requestAuthorization(timeout: timeout, always: true)
     }

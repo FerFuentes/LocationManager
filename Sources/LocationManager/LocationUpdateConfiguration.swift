@@ -11,11 +11,12 @@ public struct LocationUpdateConfiguration: Sendable, Equatable {
     /// Fixes less accurate than this many metres are dropped before they reach the stream; `nil` keeps every fix
     /// with a valid accuracy.
     public var maximumHorizontalAccuracy: CLLocationAccuracy?
-    /// Keeps updates flowing while the app is in the background, such as during a workout session, and holds a
-    /// `CLBackgroundActivitySession` for the stream's lifetime on iOS and watchOS. It also turns off automatic pausing
-    /// and shows the background indicator on iOS.
+    /// Keeps updates flowing while the app is in the background: turns off automatic pausing on iOS and, when the app
+    /// declares the `location` background mode (`UIBackgroundModes`), sets `allowsBackgroundLocationUpdates`, shows
+    /// the background indicator on iOS and holds a `CLBackgroundActivitySession` for the stream's lifetime.
     ///
-    /// The app must declare the `location` background mode (`UIBackgroundModes`), or Core Location stops the app.
+    /// Without that mode the background part is skipped and logged instead of crashing. On watchOS an active
+    /// `HKWorkoutSession` (the `workout-processing` mode) keeps updates flowing without it.
     public var allowsBackgroundUpdates: Bool
 
     /// A configuration; the defaults read the best fix with no filtering and no background updates.

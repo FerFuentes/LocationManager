@@ -37,8 +37,9 @@ for await event in location.updates(configuration: .workout) {
 | `LocationError` | Typed failures mapped from `CLError` |
 | `GeofenceMonitor` | `CLMonitor` geofences and beacons, transitions as an `AsyncStream` |
 
-Background updates (`allowsBackgroundUpdates`, on in `.workout`) need the `location` background mode in the app's
-Info.plist.
+Background updates (`allowsBackgroundUpdates`, on in `.workout`) use the `location` background mode when the app
+declares it; without it that part is skipped and logged rather than crashing. On watchOS an active workout session
+keeps updates flowing either way.
 
 Full documentation: build the DocC catalog with `swift package generate-documentation`, or open the package in Xcode
 and choose Product > Build Documentation. Start with *Getting started*.

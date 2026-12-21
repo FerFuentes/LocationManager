@@ -54,4 +54,15 @@ struct ModelTests {
         #expect(manager.desiredAccuracy == 10)
         #expect(manager.distanceFilter == 5)
     }
+
+    @MainActor
+    @Test func backgroundFlagIsSkippedWithoutTheBackgroundMode() {
+        let manager = CLLocationManager()
+        manager.apply(.workout)
+        #expect(!Bundle.main.declaresLocationBackgroundMode)
+        #expect(manager.beginBackgroundActivity() == nil)
+        #if os(iOS) || os(watchOS)
+        #expect(!manager.allowsBackgroundLocationUpdates)
+        #endif
+    }
 }

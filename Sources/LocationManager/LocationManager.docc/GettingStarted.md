@@ -8,8 +8,8 @@ Ask for permission at first use, read one fix, then stream a workout's route.
 .package(url: "https://github.com/FerFuentes/LocationManager", from: "2.0.0")
 ```
 
-Add `NSLocationWhenInUseUsageDescription` to the app's Info.plist. For updates in the background, such as during a
-workout session, also declare the `location` background mode.
+Add `NSLocationWhenInUseUsageDescription` to the app's Info.plist. For updates in the background on iOS, also declare
+the `location` background mode; on watchOS an active workout session is enough.
 
 ## Ask just in time
 

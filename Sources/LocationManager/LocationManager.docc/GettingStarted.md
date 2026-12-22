@@ -5,7 +5,7 @@ Ask for permission at first use, read one fix, then stream a workout's route.
 ## Add the package
 
 ```swift
-.package(url: "https://github.com/FerFuentes/LocationManager", from: "2.0.0")
+.package(url: "https://github.com/FerFuentes/LocationManager", from: "2.1.0")
 ```
 
 Add `NSLocationWhenInUseUsageDescription` to the app's Info.plist. For updates in the background on iOS, also declare

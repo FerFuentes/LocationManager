@@ -44,4 +44,35 @@ public struct LocationUpdateConfiguration: Sendable, Equatable {
         maximumHorizontalAccuracy: 50,
         allowsBackgroundUpdates: true
     )
+
+    /// A hike: fitness activity, best accuracy, a fix every 5 m so the route stays smooth on switchbacks while standing
+    /// still costs nothing, fixes worse than 50 m dropped, and updates kept alive in the background for the whole
+    /// session. The distance filter is what keeps a multi-hour hike affordable: the GPS stays on but the app wakes only
+    /// when the hiker has moved.
+    public static let hiking = LocationUpdateConfiguration(
+        activityType: .fitness,
+        desiredAccuracy: kCLLocationAccuracyBest,
+        distanceFilter: 5,
+        maximumHorizontalAccuracy: 50,
+        allowsBackgroundUpdates: true
+    )
+
+    /// A long hike, over ``longHikeThreshold``: ten-metre accuracy and a fix every 15 m, which lets Core Location
+    /// lean on lower-power positioning, fixes worse than 65 m dropped, still in the background. The route is coarser
+    /// but a full day on the trail fits in the battery.
+    public static let hikingBatterySaver = LocationUpdateConfiguration(
+        activityType: .fitness,
+        desiredAccuracy: kCLLocationAccuracyNearestTenMeters,
+        distanceFilter: 15,
+        maximumHorizontalAccuracy: 65,
+        allowsBackgroundUpdates: true
+    )
+
+    /// How long a hike runs before ``hiking(expectedDuration:)`` picks the battery saver: four hours.
+    public static let longHikeThreshold: Duration = .seconds(4 * 60 * 60)
+
+    /// ``hiking`` for a hike expected to last up to ``longHikeThreshold``, ``hikingBatterySaver`` beyond it.
+    public static func hiking(expectedDuration: Duration) -> LocationUpdateConfiguration {
+        expectedDuration > longHikeThreshold ? .hikingBatterySaver : .hiking
+    }
 }

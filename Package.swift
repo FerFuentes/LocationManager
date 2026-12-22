@@ -17,6 +17,6 @@ let package = Package(
     ],
     targets: [
         .target(name: "LocationManager"),
-        .testTarget(name: "LocationManagerTests", dependencies: ["LocationManager"])
+        .testTarget(name: "LocationManagerTests", dependencies: ["LocationManager"], resources: [.copy("Fixtures")])
     ]
 )

@@ -2,6 +2,24 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 2.1.0
+
+Hiking. Additive: nothing in 2.0.0 changed.
+
+### Added
+- `LocationUpdateConfiguration.hiking` (fitness, best accuracy, 5 m distance filter, 50 m accuracy limit,
+  background), `.hikingBatterySaver` (10 m accuracy, 15 m filter) and `.hiking(expectedDuration:)`, which picks the
+  saver past `longHikeThreshold` (4 h).
+- `AltitudeTracker` on `CMAltimeter`: absolute altitude where available, relative otherwise, as an
+  `AsyncStream<AltitudeReading>` with ascent, descent and accuracy; `AltitudeProviding` and `AltimeterSource` for
+  fakes; `CoreMotionAltimeter`.
+- `ElevationTally`: ascent and descent from a series of altitudes with hysteresis (3 m by default).
+- `GPXDocument`: a GPX 1.1 parser on `XMLParser` (waypoints, routes, tracks and segments, `ele`, `time`), with
+  `GPXPoint`, `GPXRoute`, `GPXTrack` and typed `GPXError`.
+- `RoutePath`: route length, elevation gain, distance from a point to the route, `isOffRoute(_:threshold:)`,
+  `backToStart(from:)` (distance along the track, straight-line distance, bearing) and `bearing(from:to:)`.
+- DocC articles *Recording a hike* and *Following a GPX route*.
+
 ## 2.0.0
 
 Rewritten for Swift 6 strict concurrency and async/await. **Breaking.**

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Fit &amp; Fuel test fixture" xmlns="http://www.topografix.com/GPX/1/1"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Ridge loop</name>
+    <author><name>Fixture author</name></author>
+    <time>2026-11-14T07:58:00Z</time>
+  </metadata>
+  <wpt lat="19.30610" lon="-99.31020">
+    <ele>3012.0</ele>
+    <name>Trailhead</name>
+  </wpt>
+  <wpt lat="19.30980" lon="-99.30710">
+    <ele>3071.5</ele>
+    <name>Viewpoint</name>
+  </wpt>
+  <trk>
+    <name>Morning hike</name>
+    <extensions>
+      <gpxx:TrackExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayColor>Red</gpxx:DisplayColor>
+      </gpxx:TrackExtension>
+    </extensions>
+    <trkseg>
+      <trkpt lat="19.30610" lon="-99.31020"><ele>3012.0</ele><time>2026-11-14T08:00:00Z</time></trkpt>
+      <trkpt lat="19.30650" lon="-99.30985"><ele>3013.1</ele><time>2026-11-14T08:01:10Z</time></trkpt>
+      <trkpt lat="19.30702" lon="-99.30951"><ele>3018.4</ele><time>2026-11-14T08:02:25Z</time></trkpt>
+      <trkpt lat="19.30760" lon="-99.30902"><ele>3026.9</ele><time>2026-11-14T08:03:50Z</time></trkpt>
+      <trkpt lat="19.30815" lon="-99.30860"><ele>3035.2</ele><time>2026-11-14T08:05:20Z</time></trkpt>
+      <trkpt lat="19.30871" lon="-99.30805"><ele>3047.8</ele><time>2026-11-14T08:07:05Z</time></trkpt>
+    </trkseg>
+    <trkseg>
+      <trkpt lat="19.30925" lon="-99.30760"><ele>3060.3</ele><time>2026-11-14T08:15:40.250Z</time></trkpt>
+      <trkpt lat="19.30980" lon="-99.30710"><ele>3071.5</ele><time>2026-11-14T08:17:30.500Z</time></trkpt>
+      <trkpt lat="19.30940" lon="-99.30655"><ele>3069.9</ele><time>2026-11-14T08:18:45Z</time></trkpt>
+      <trkpt lat="19.30872" lon="-99.30690"><ele>3052.0</ele><time>2026-11-14T08:20:30Z</time></trkpt>
+      <trkpt lat="19.30790" lon="-99.30760"><ele>3038.6</ele><time>2026-11-14T08:22:40Z</time></trkpt>
+      <trkpt lat="19.30701" lon="-99.30870"><ele>3024.2</ele><time>2026-11-14T08:25:10Z</time></trkpt>
+      <trkpt lat="19.30620" lon="-99.31005"><ele>3013.0</ele><time>2026-11-14T08:28:00Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

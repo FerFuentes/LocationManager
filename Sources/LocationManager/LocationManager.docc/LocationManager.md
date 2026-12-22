@@ -1,7 +1,7 @@
 # ``LocationManager``
 
 Location for SwiftUI apps on iOS and watchOS, with Swift concurrency: permission asked just in time, one-shot fixes,
-continuous workout-grade updates and geofencing.
+continuous workout-grade updates, hiking (altitude and GPX routes) and geofencing.
 
 ## Overview
 
@@ -26,6 +26,25 @@ continuous workout-grade updates and geofencing.
 - ``LocationUpdateConfiguration``
 - ``LocationEvent``
 - ``LocationError``
+
+### Hiking
+
+- <doc:RecordingAHike>
+- <doc:FollowingAGPXRoute>
+- ``AltitudeTracker``
+- ``AltitudeProviding``
+- ``AltitudeReading``
+- ``AltimeterSource``
+- ``AltimeterSample``
+- ``CoreMotionAltimeter``
+- ``ElevationTally``
+- ``GPXDocument``
+- ``GPXPoint``
+- ``GPXRoute``
+- ``GPXTrack``
+- ``GPXError``
+- ``RoutePath``
+- ``BackToStart``
 
 ### Geofencing
 

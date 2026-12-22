@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Fit &amp; Fuel test fixture" xmlns="http://www.topografix.com/GPX/1/1">
+  <rte>
+    <name>Summit route</name>
+    <rtept lat="19.10800" lon="-98.64300"><ele>3950</ele><name>Hut</name></rtept>
+    <rtept lat="19.11500" lon="-98.64000"><ele>4180</ele></rtept>
+    <rtept lat="19.12000" lon="-98.63600"><ele>4420</ele></rtept>
+  </rte>
+</gpx>
